@@ -21,8 +21,10 @@ export default function Layout({ children, title }) {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const u = getCurrentUser();
     if (!u && router.pathname !== '/login') router.push('/login');
     setUser(u);
@@ -84,7 +86,7 @@ export default function Layout({ children, title }) {
               <h1 className="text-xl font-semibold text-gray-800">{title || 'Dashboard'}</h1>
             </div>
             <div className="text-sm text-gray-500">
-              {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+              {mounted ? new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : ''}
             </div>
           </div>
         </header>

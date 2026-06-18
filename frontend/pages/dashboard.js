@@ -28,14 +28,16 @@ function StatCard({ icon, label, value, color = 'red', sub }) {
 export default function Dashboard() {
   const [stats, setStats] = useState(null);
   const [today, setToday] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     Promise.all([api.get('/dashboard/stats'), api.get('/schedule/today')])
       .then(([s, t]) => { setStats(s.data); setToday(t.data); })
-      .catch(() => {});
+      .catch((err) => { setError('Failed to load dashboard data. Please try again.'); console.error(err); });
   }, []);
 
-  if (!stats) return <div className="text-center text-gray-500 py-20">Loading…</div>;
+  if (error) return <div className="text-center text-red-500 py-20">{error}</div>;
+  if (!stats || !stats.totals) return <div className="text-center text-gray-500 py-20">Loading…</div>;
 
   return (
     <div className="space-y-6">
